@@ -9,6 +9,9 @@ from datetime import datetime as d
 from pathlib import Path
 
 from openpyxl import load_workbook
+from openpyxl.styles import PatternFill
+
+YELLOW = PatternFill("solid", fgColor="FFF2CC")  # dummy rows are highlighted
 
 DATA = Path(__file__).parent
 ORIGINAL = DATA / "original"
@@ -50,20 +53,28 @@ EXTRA_ORDERS = [
 
 
 def append_rows(ws, rows):
+    """Add the dummy rows at the bottom and highlight them yellow."""
+    start = ws.max_row + 1
     for r in rows:
         ws.append(list(r))
+    for row in ws.iter_rows(min_row=start, max_row=ws.max_row):
+        for cell in row:
+            cell.fill = YELLOW
 
 
 inv = load_workbook(ORIGINAL / "Inventory_Dummy.xlsx")
 append_rows(inv["Stock"], EXTRA_STOCK)
 append_rows(inv["Item Master"], EXTRA_MASTER)
 inv["Read Me"].append([])
-inv["Read Me"].append(["DEMO COPY: extra dummy rows were added at the bottom of Stock, Item Master "
+inv["Read Me"].append(["DEMO DATA: extra dummy rows (highlighted yellow) were added at the bottom of Stock, Item Master "
                        "and Sales Orders for the video demo."])
 inv.save(DATA / "Inventory_Dummy.xlsx")
 
 sales = load_workbook(ORIGINAL / "Sales_Orders_Dummy.xlsx")
 append_rows(sales["Sales Orders"], EXTRA_ORDERS)
+sales["Read Me"].append([])
+sales["Read Me"].append(["DEMO DATA: extra dummy rows (highlighted yellow) were added at the bottom of Sales Orders "
+                         "for the video demo. HAB's original file is in data/original/."])
 sales.save(DATA / "Sales_Orders_Dummy.xlsx")
 
 print("Updated:", DATA / "Inventory_Dummy.xlsx")
