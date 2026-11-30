@@ -73,13 +73,3 @@ On Mac, use `python3` instead of `python`.
 ## Result on the sample data
 
 16 items to order (4,610 boxes in total), 1 expired batch (VG1A2410), 5 near-expiry batches and 4 data warnings.
-
-## Demo rows (for the video)
-
-Extra dummy rows were added to the files in `data/` so that the video shows every alert level, including CRITICAL, HIGH, a second expired batch and more order statuses. The **untouched HAB files are in `data/original/`**, and the tests use those. To rebuild the demo files from the originals:
-
-```bash
-python data/add_demo_rows.py
-```
-
-With the demo rows: 16 items to order (4,290 boxes), 2 expired batches, 1,000 boxes at risk of expiring unsold.

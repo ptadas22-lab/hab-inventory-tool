@@ -12,10 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import expiry_addon as addon  # noqa: E402
 
-# Expected numbers were worked out from HAB's ORIGINAL files (before demo rows were added).
+# Expected numbers were worked out by hand from HAB's files in data/.
 ROOT = Path(__file__).resolve().parents[1]
-ORIG_INV = str(ROOT / "data" / "original" / "Inventory_Dummy.xlsx")
-ORIG_SALES = str(ROOT / "data" / "original" / "Sales_Orders_Dummy.xlsx")
+ORIG_INV = str(ROOT / "data" / "Inventory_Dummy.xlsx")
+ORIG_SALES = str(ROOT / "data" / "Sales_Orders_Dummy.xlsx")
 
 
 @pytest.fixture(scope="module")

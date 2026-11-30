@@ -16,9 +16,9 @@ sys.path.insert(0, str(ROOT))
 
 import inventory_tool as tool  # noqa: E402
 
-# Expected numbers were worked out from HAB's ORIGINAL files (before demo rows were added).
-ORIG_INV = str(ROOT / "data" / "original" / "Inventory_Dummy.xlsx")
-ORIG_SALES = str(ROOT / "data" / "original" / "Sales_Orders_Dummy.xlsx")
+# Expected numbers were worked out by hand from HAB's files in data/.
+ORIG_INV = str(ROOT / "data" / "Inventory_Dummy.xlsx")
+ORIG_SALES = str(ROOT / "data" / "Sales_Orders_Dummy.xlsx")
 
 
 @pytest.fixture(scope="module")
